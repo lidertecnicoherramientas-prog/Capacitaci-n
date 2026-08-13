@@ -1,0 +1,22 @@
+# Centro técnico FURIUS + ELITE
+
+Interfaz corporativa y minimalista para una plataforma interna de capacitación técnica.
+
+## Archivos principales
+
+- `index.html`: pantalla de inicio de sesión.
+- `panel.html`: panel de capacitación de los técnicos.
+
+Ambas pantallas cargan Tailwind CSS directamente desde CDN, por lo que no requieren instalación ni compilación. Abra `index.html` con Live Server en Visual Studio Code para iniciar la navegación.
+
+El acceso visual admite un único usuario: `tecnico` y la contraseña `Ujueta20206`. Como se trata de código HTML/JavaScript estático, esta validación no protege `panel.html`, los videos ni los PDFs: cualquier persona que conozca la URL puede abrirlos. No use este método para material confidencial.
+
+## Contenido futuro
+
+Los enlaces están centralizados al final de `panel.html`, en la sección `CONFIGURACIÓN GOOGLE DRIVE`.
+
+1. Cargue el video o PDF en Google Drive y configure el acceso de lector para los técnicos que deban verlo.
+2. Para un video, copie el ID de Drive (el texto entre `/d/` y `/view` en el enlace) en `videoId`.
+3. Para un PDF, pegue el enlace completo en `url`.
+
+El panel transforma automáticamente el ID del video a una vista previa embebida y abre los documentos en una pestaña nueva.
