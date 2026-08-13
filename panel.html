@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Panel interno de capacitaciÃ³n tÃ©cnica FURIUS y ELITE." />
-    <title>Panel de capacitaciÃ³n | Centro TÃ©cnico</title>
+    <meta name="description" content="Panel interno de capacitacion tecnica FURIUS y ELITE." />
+    <title>Panel de capacitacion | Centro Tecnico</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -33,7 +33,7 @@
     <div id="auth-check" role="status" aria-live="polite">
       <div class="flex flex-col items-center gap-3">
         <div class="spinner"></div>
-        <p class="text-xs font-medium uppercase tracking-[0.14em] text-slate-400">Verificando tu accesoâ€¦</p>
+        <p class="text-xs font-medium uppercase tracking-[0.14em] text-slate-400">Verificando tu acceso¦</p>
       </div>
     </div>
 
@@ -56,13 +56,13 @@
       }
 
       function displayNameFromEmail(user) {
-        const base = (user.displayName || user.email || 'TÃ©cnico').split('@')[0];
+        const base = (user.displayName || user.email || 'Tecnico').split('@')[0];
         return base
           .replace(/[._-]+/g, ' ')
           .trim()
           .split(/\s+/)
           .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-          .join(' ') || 'TÃ©cnico';
+          .join(' ') || 'Tecnico';
       }
 
       function initials(name) {
@@ -101,16 +101,16 @@
         <div class="h-[3px] w-full bg-gradient-to-r from-furius-500 to-elite-500"></div>
         <div class="flex h-[77px] items-center border-b border-slate-100 px-6">
           <!-- Reemplaza con el logo oficial cuando estÃ© disponible. -->
-          <a href="index.html" class="flex items-center gap-2.5" aria-label="Inicio del Centro TÃ©cnico">
+          <a href="index.html" class="flex items-center gap-2.5" aria-label="Inicio del Centro Tecnico">
             <span class="flex h-8 w-8 items-center justify-center rounded bg-graphite text-xs font-black text-white">FE</span>
-            <span><strong class="block text-sm tracking-tight text-graphite">Centro tÃ©cnico</strong><small class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">FURIUS + ELITE</small></span>
+            <span><strong class="block text-sm tracking-tight text-graphite">Centro tecnico</strong><small class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">FURIUS + ELITE</small></span>
           </a>
         </div>
 
         <nav class="flex gap-1 overflow-x-auto px-4 py-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:space-y-1 lg:overflow-y-auto lg:overflow-x-visible lg:px-3 lg:pb-4" aria-label="CategorÃ­as de herramientas">
           <p class="hidden px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 lg:block">Herramientas</p>
-          <button data-category="BÃ¡sica" class="category-btn whitespace-nowrap rounded-md bg-brand-50 px-3 py-2.5 text-left text-sm font-semibold text-brand-700 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-brand-200 text-[10px]">B</span>BÃ¡sica</button>
-          <button data-category="InalÃ¡mbricos (Brushless)" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">I</span>InalÃ¡mbricos (Brushless)</button>
+          <button data-category="Basica" class="category-btn whitespace-nowrap rounded-md bg-brand-50 px-3 py-2.5 text-left text-sm font-semibold text-brand-700 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-brand-200 text-[10px]">B</span>Basica</button>
+          <button data-category="Inalambricos (Brushless)" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">I</span>Inalambricos (Brushless)</button>
           <button data-category="Pistola de calor" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">C</span>Pistola de calor</button>
           <button data-category="Percutor" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">P</span>Percutor</button>
           <button data-category="Rotomartillo" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">R</span>Rotomartillo</button>
@@ -122,7 +122,7 @@
           <button data-category="Lijadora" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">L</span>Lijadora </button>
           <button data-category="Llave de impacto" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">L</span>Llave de impacto</button>
           <button data-category="Hidrolavadoras" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">H</span>Hidrolavadoras</button>
-          <button data-category="Base magnÃ©tica" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">B</span>Base magnÃ©tica</button>
+          <button data-category="Base magnetica" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">B</span>Base magnetica</button>
           <button data-category="Taladro de banco" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">T</span>Taladro de banco</button>
           <button data-category="Demoledores" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">D</span>Demoledores</button>
           <button data-category="Saca nucleos" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">S</span>Saca nucleos</button>
@@ -131,7 +131,7 @@
         <div class="hidden shrink-0 border-t border-slate-100 p-4 lg:block">
           <div class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-500">
             <span id="sidebar-avatar" class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-600">--</span>
-            <span id="sidebar-name" class="min-w-0 flex-1 truncate">TÃ©cnico</span>
+            <span id="sidebar-name" class="min-w-0 flex-1 truncate">Tecnico</span>
           </div>
           <button id="logout-button" type="button" class="mt-1 flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-xs font-semibold text-slate-400 hover:bg-slate-50 hover:text-slate-700">Cerrar sesiÃ³n</button>
         </div>
@@ -140,11 +140,11 @@
       <main class="min-w-0 flex-1 lg:ml-64">
         <header class="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-8">
           <div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">CapacitaciÃ³n tÃ©cnica</p>
-            <h1 id="page-title" class="mt-1 text-lg font-semibold tracking-tight text-graphite">BÃ¡sica</h1>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Capacitacion tecnica</p>
+            <h1 id="page-title" class="mt-1 text-lg font-semibold tracking-tight text-graphite">Basica</h1>
           </div>
           <div class="hidden text-right sm:block">
-            <p id="header-greeting" class="text-sm font-medium text-slate-700">Hola, TÃ©cnico</p>
+            <p id="header-greeting" class="text-sm font-medium text-slate-700">Hola, Tecnico</p>
             <p class="mt-0.5 text-xs text-slate-400">Contenido de servicio interno</p>
           </div>
         </header>
@@ -154,9 +154,9 @@
             <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p id="module-label" class="flex flex-wrap items-center gap-2"></p>
-                <h2 id="module-title" class="mt-2 text-2xl font-semibold tracking-tight text-graphite">CapacitaciÃ³n bÃ¡sica</h2>
+                <h2 id="module-title" class="mt-2 text-2xl font-semibold tracking-tight text-graphite">Capacitacion basica</h2>
               </div>
-              <p class="text-sm text-slate-500">MÃ³dulo 01 Â· Nivel fundamental</p>
+              <p class="text-sm text-slate-500">Modulo 01 · Nivel fundamental</p>
             </div>
 
             <!-- El reproductor se genera desde la secciÃ³n CONFIGURACIÃ“N GOOGLE DRIVE al final de este archivo. -->
@@ -175,7 +175,7 @@
             <div class="flex items-center justify-between gap-4">
               <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">Material de apoyo</p>
-                <h2 id="materials-title" class="mt-2 text-xl font-semibold tracking-tight text-graphite">Documentos del mÃ³dulo</h2>
+                <h2 id="materials-title" class="mt-2 text-xl font-semibold tracking-tight text-graphite">Documentos del modulo</h2>
               </div>
               <span id="document-count" class="rounded bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500">0 archivos</span>
             </div>
@@ -198,16 +198,16 @@
       // En Drive: clic derecho en el archivo > Compartir > copiar enlace.
       // El archivo debe tener permiso de lector para las personas que usarÃ¡n el portal.
       const driveContent = {
-        'BÃ¡sica': { brand: 'FURIUS + ELITE', 
-        module: 'CapacitaciÃ³n bÃ¡sica', 
+        'Basica': { brand: 'FURIUS + ELITE', 
+        module: 'Capacitacion basica', 
         videos: [
 
         ], documents: [] },
         
         
         
-        'InalÃ¡mbricos (Brushless)': { brand: 'FURIUS + ELITE',
-         module: 'DiagnÃ³stico y reparaciÃ³n', 
+        'Inalambricos (Brushless)': { brand: 'FURIUS + ELITE',
+         module: 'Diagnostico y reparacion', 
          videos: [
 
          ], documents: [] },
@@ -216,7 +216,7 @@
         
         
         'Pistola de calor': { brand: 'FURIUS + ELITE',
-         module: 'DiagnÃ³stico y reparaciÃ³n', 
+         module: 'Diagnostico y reparacion', 
          videos: [
         { title: 'Inspeccion fisica', id: '16bNPNs-8_W13j71Jd_UD6w8D3_Svhsjq' },
         { title: 'Pruebas fisicas', id: '1vJRRam_DCJl2okUv_QMp_vwig2wtZojl' },
@@ -232,34 +232,34 @@
 
         'Percutor': { 
         brand: 'FURIUS + ELITE',
-        module: 'DiagnÃ³stico y reparaciÃ³n', 
+        module: 'Diagnostico y reparacion', 
         videos: [
-          { title: 'Desarme y revisiÃ³n de componentes sistema 1', id: '1PBANP-gbD2rgsX8M6Dit8Uw5EhwotDCC' },
-        { title: 'Desarme y revisiÃ³n de componentes sistema 2', id: '1hjl6aoDnq6mQO_d3jUkRDVqaGqihK-a_' },
-        { title: 'Desarme y revisiÃ³n de componentes sistema 3', id: '1kYB7wVNST6wpj2v863G27RZfaarDZWWN' }
+          { title: 'Desarme y revision de componentes sistema 1', id: '1PBANP-gbD2rgsX8M6Dit8Uw5EhwotDCC' },
+        { title: 'Desarme y revision de componentes sistema 2', id: '1hjl6aoDnq6mQO_d3jUkRDVqaGqihK-a_' },
+        { title: 'Desarme y revision de componentes sistema 3', id: '1kYB7wVNST6wpj2v863G27RZfaarDZWWN' }
       ], documents: [] },
 
 
 
         'Rotomartillo': {
           brand: 'FURIUS + ELITE',
-          module: 'DiagnÃ³stico y reparaciÃ³n',
+          module: 'Diagnostico y reparacion',
           videos: [
-            { title: 'Desarme y revisiÃ³n de componentes sistema excentrico', id: '17P90QrBYP5fa1AQx4RQczACJ3pCS9lkf' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
-            { title: 'Desarme y revisiÃ³n de componentes sistema ElectroNeum 1', id: '1Iy7hkeJVG1JXzHMkVppuCdpjnb6lGPwD' },
-            { title: 'Desarme y revisiÃ³n de componentes sistema ElectroNeum 2', id: '1mJ81YKcmz_gIJX3yWYqXR-es-a_UhVEt' }
+            { title: 'Desarme y revision de componentes sistema excentrico', id: '17P90QrBYP5fa1AQx4RQczACJ3pCS9lkf' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
+            { title: 'Desarme y revision de componentes sistema ElectroNeum 1', id: '1Iy7hkeJVG1JXzHMkVppuCdpjnb6lGPwD' },
+            { title: 'Desarme y revision de componentes sistema ElectroNeum 2', id: '1mJ81YKcmz_gIJX3yWYqXR-es-a_UhVEt' }
           ],
           documents: [
             { title: 'Manual de servicio y despiece', detail: 'PDF Â· Pendiente de enlace', url: '' },
-            { title: 'Lista de verificaciÃ³n para diagnÃ³stico', detail: 'PDF Â· Pendiente de enlace', url: '' },
-            { title: 'PresentaciÃ³n: conjunto de percusiÃ³n', detail: 'PDF Â· Pendiente de enlace', url: '' }
+            { title: 'Lista de verificacion para diagnÃ³stico', detail: 'PDF Â· Pendiente de enlace', url: '' },
+            { title: 'Presentacion: conjunto de percusion', detail: 'PDF Â· Pendiente de enlace', url: '' }
           ]
         },
 
 
 
         'Pulidora': { brand: 'ELITE',
-        module: 'DiagnÃ³stico y reparaciÃ³n',
+        module: 'Diagnostico y reparacion',
         videos: [
           { title: 'Diagnostico y reparacion Pulidoras 4-1/2"', id: '1IHH_1ApvHk4FR27vM7EFBZaw3wNVhGLw' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
             { title: 'Diagnostico y reparacion Pulidoras 9 y 7"', id: '1OaeOA_m9VIyYpnKK7joH9bFnaT8qAtMP' },
@@ -268,7 +268,7 @@
 
 
         'Ruteadora': { brand: 'ELITE',
-         module: 'DiagnÃ³stico y reparaciÃ³n', 
+         module: 'Diagnostico y reparacion', 
          videos: [
          { title: 'Diagnostico y caracteristicas', id: '1RoWj5hfcQxwc161lKtjRj5kzOO5M-oSz' }
          ], documents: [] },
@@ -276,14 +276,14 @@
         
         
         'Compresores': { brand: 'ELITE + FURIUS',
-         module: 'DiagnÃ³stico y reparaciÃ³n', 
+         module: 'Diagnostico y reparacion', 
          videos: [
 
          ], documents: [] },
         
 
        'Sierra Circular': { brand: 'ELITE', 
-       module: 'DiagnÃ³stico y reparaciÃ³n',
+       module: 'Diagnostico y reparacion',
         videos: [
           { title: 'Caracteristicas tecnicas', id: '1w05ZDgOwMBdFPNIzJgPQkg45bssMseLk' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
             { title: 'Diagnostico y reparacion ', id: '1K7tRZp0CfltMPu0L9vP076alZFek8-Zv' },
@@ -295,7 +295,7 @@
 
 
        'Sierra Caladora': { brand: 'ELITE', 
-       module: 'DiagnÃ³stico y reparaciÃ³n',
+       module: 'Diagnostico y reparacion',
         videos: [
           { title: 'Introduccion', id: '1VNUboGgTuxdDGVUWGcLrDeyMqzrxdtDJ' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
             { title: 'Diagnostico', id: '1wNQ-S5VE3AKHnrJtvnJVAEGCcvkq2iOc' },
@@ -306,7 +306,7 @@
 
 
        'Lijadora': { brand: 'ELITE', 
-       module: 'DiagnÃ³stico y reparaciÃ³n',
+       module: 'Diagnostico y reparacion',
         videos: [
           { title: 'Diagnostico y reparacion', id: '1nx6oVgjnTDE3hLESGAx_O5zxYiLYzalG' }
                   
@@ -318,7 +318,7 @@
         
 
         'Llave de impacto': { brand: 'FURIUS', 
-        module: 'DiagnÃ³stico y reparaciÃ³n', 
+        module: 'Diagnostico y reparacion', 
         videos: [
 
         ], documents: [] },
@@ -326,7 +326,7 @@
 
         
         'Hidrolavadoras': { brand: 'ELITE', 
-        module: 'DiagnÃ³stico y reparaciÃ³n', 
+        module: 'Diagnostico y reparacion', 
         videos: [
 
         ], documents: [] },
@@ -334,10 +334,10 @@
         
 
         'Base magnÃ©tica': { brand: 'FURIUS', 
-        module:'DiagnÃ³stico y reparaciÃ³n', 
+        module:'Diagnostico y reparacion', 
         videos: [
           { title: 'Inspeccion fisica', id: '1_DVjjuSXjXffabk1R2aBBIutz5S6Oo0S' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
-            { title: 'DaÃ±os frecuentes', id: '1JuZaVBnRz8GSUD3E4XvO1k-bHAHej8ez' },
+            { title: 'Da±os frecuentes', id: '1JuZaVBnRz8GSUD3E4XvO1k-bHAHej8ez' },
             { title: 'Recomendaciones', id: '1_3_Yp1OIgWbUtHXOcRBXhmtxJS3VChHL' }
 
         ], documents: [] },
@@ -345,7 +345,7 @@
 
         
         'Taladro de banco': { brand: 'ELITE', 
-        module: 'DiagnÃ³stico y reparaciÃ³n', 
+        module: 'Diagnostico y reparacion', 
         videos: [
 
         ], documents: [] },
@@ -353,7 +353,7 @@
         
 
         'Demoledores': { brand: 'FURIUS',
-         module: 'DiagnÃ³stico y reparaciÃ³n',
+         module: 'Diagnostico y reparacion',
           videos: [
             { title: 'Inspeccion HEX 28mm', id: '1xkK8AoJRmIYMLRR5kgI6pRIVEHFlakrD' },
             { title: 'Motor y engranajes HEX 28mm', id: '1u-JqEP0BUJ01ps6gw8vMkGVDEi1S_lLy' },
@@ -368,7 +368,7 @@
         
         
 
-        'Saca nucleos': { brand: 'ELITE', module: 'DiagnÃ³stico y reparaciÃ³n', videos: [], documents: [] }
+        'Saca nucleos': { brand: 'ELITE', module: 'Diagnostico y reparacion', videos: [], documents: [] }
       };
       // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ FIN CONFIGURACIÃ“N GOOGLE DRIVE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
@@ -405,7 +405,7 @@
         const videos = driveContent[category].videos.filter((video) => video.id.trim());
         const selectedIndex = Math.min(selectedVideo[category] || 0, Math.max(videos.length - 1, 0));
         selectedVideo[category] = selectedIndex;
-        videoCount.textContent = `${videos.length} ${videos.length === 1 ? 'lecciÃ³n' : 'lecciones'}`;
+        videoCount.textContent = `${videos.length} ${videos.length === 1 ? 'leccion' : 'lecciones'}`;
 
         if (!videos.length) {
           videoContainer.innerHTML = `<div class="flex aspect-video items-center justify-center"><div class="max-w-xs px-6 text-center"><span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white text-brand-600 shadow-sm">â–¶</span><h3 class="mt-4 text-sm font-semibold text-slate-700">Video pendiente de cargar</h3><p class="mt-1.5 text-xs leading-5 text-slate-500">Agrega uno o mÃ¡s IDs de Google Drive en la configuraciÃ³n de este archivo.</p></div></div>`;
@@ -471,7 +471,7 @@
         }
       });
 
-      renderContent('BÃ¡sica');
+      renderContent('Basica');
     </script>
     <script type="module" src="training.js"></script>
   </body>
