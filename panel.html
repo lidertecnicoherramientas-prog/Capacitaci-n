@@ -3,44 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Panel interno de capacitacion tecnica FURIUS y ELITE." />
-    <title>Panel de capacitacion | Centro Tecnico</title>
+    <meta name="description" content="Panel interno de capacitación técnica FURIUS y ELITE." />
+    <title>Panel de capacitación | Centro Técnico FURIUS · ELITE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
-            colors: {
-              brand: { 50: '#fff7ed', 100: '#ffedd5', 500: '#ea580c', 600: '#c2410c', 700: '#9a3412' },
-              furius: { 50: '#fefce8', 100: '#fef9c3', 200: '#fde68a', 500: '#eab308', 600: '#ca8a04', 700: '#a16207' },
-              elite: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af' },
-              graphite: '#20252b'
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif']
             },
-            boxShadow: { panel: '0 12px 30px rgba(15, 23, 42, 0.06)' }
+            colors: {
+              navy: {
+                950: '#001633',
+                900: '#00224d',
+                850: '#002859',
+                800: '#00306b',
+                700: '#004291'
+              },
+              electric: {
+                400: '#2d8eff',
+                500: '#0b74f2',
+                600: '#0063d1',
+                700: '#004ea8'
+              },
+              ice: {
+                50: '#f2f5fa',
+                100: '#e8eef7',
+                200: '#d4dfee'
+              }
+            },
+            boxShadow: {
+              panel: '0 10px 30px rgba(0, 34, 77, 0.07)',
+              nav: '0 6px 18px rgba(0, 99, 209, 0.35)'
+            }
           }
         }
       };
     </script>
     <style>
-      /* Oculta todo el panel hasta que se confirme la sesiÃ³n de Firebase. */
-      #auth-check { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #f8fafc; }
-      #auth-check .spinner { width: 34px; height: 34px; border-radius: 9999px; border: 3px solid #e2e8f0; border-top-color: #20252b; animation: spin 0.8s linear infinite; }
+      /* Oculta todo el panel hasta que se confirme la sesión de Firebase. */
+      #auth-check { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #001c42; }
+      #auth-check .spinner { width: 38px; height: 38px; border-radius: 9999px; border: 3px solid rgba(255, 255, 255, 0.2); border-top-color: #2d8eff; animation: spin 0.8s linear infinite; }
       @keyframes spin { to { transform: rotate(360deg); } }
       body.app-shell { visibility: hidden; }
+
+      /* Fondo del menú lateral y banner principal alineados con la imagen */
+      .sidebar-theme {
+        background:
+          linear-gradient(135deg, transparent 78%, rgba(11, 116, 242, 0.35) 78%, rgba(11, 116, 242, 0.35) 83%, transparent 83%),
+          linear-gradient(135deg, transparent 87%, rgba(0, 99, 209, 0.55) 87%, rgba(0, 99, 209, 0.55) 93%, transparent 93%),
+          linear-gradient(180deg, #002352 0%, #001b40 72%, #001430 100%);
+      }
+      .hero-banner {
+        background:
+          linear-gradient(122deg, transparent 54%, rgba(11, 116, 242, 0.24) 54%, rgba(11, 116, 242, 0.24) 61%, transparent 61%),
+          linear-gradient(122deg, transparent 66%, rgba(0, 99, 209, 0.34) 66%, rgba(0, 99, 209, 0.34) 72%, transparent 72%),
+          linear-gradient(122deg, transparent 78%, rgba(45, 142, 255, 0.20) 78%, rgba(45, 142, 255, 0.20) 86%, transparent 86%),
+          linear-gradient(110deg, #001838 0%, #002a63 52%, #0058c4 100%);
+      }
+      .blueprint-grid {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 18px 18px;
+      }
+
+      /* Scrollbars discretos en el menú lateral */
+      .sidebar-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      }
+      .sidebar-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+      .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+      .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 9999px; }
+      .sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.38); }
     </style>
   </head>
-  <body class="app-shell bg-slate-50 font-sans text-slate-900 antialiased">
+  <body class="app-shell bg-ice-50 font-sans text-slate-900 antialiased">
     <div id="auth-check" role="status" aria-live="polite">
       <div class="flex flex-col items-center gap-3">
         <div class="spinner"></div>
-        <p class="text-xs font-medium uppercase tracking-[0.14em] text-slate-400">Verificando tu acceso¦</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-200/80">Verificando tu acceso…</p>
       </div>
     </div>
 
     <script type="module">
-      // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ CONTROL DE ACCESO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      // Nadie ve el contenido de este panel sin una sesiÃ³n vÃ¡lida de Firebase.
-      // Si no hay sesiÃ³n (o el correo no tiene un perfil en Firestore), se
+      // ───────────────────── CONTROL DE ACCESO ─────────────────────
+      // Nadie ve el contenido de este panel sin una sesión válida de Firebase.
+      // Si no hay sesión (o el correo no tiene un perfil en Firestore), se
       // redirige de inmediato a index.html, antes de mostrar nada.
       import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js';
       import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js';
@@ -56,13 +110,13 @@
       }
 
       function displayNameFromEmail(user) {
-        const base = (user.displayName || user.email || 'Tecnico').split('@')[0];
+        const base = (user.displayName || user.email || 'Técnico').split('@')[0];
         return base
           .replace(/[._-]+/g, ' ')
           .trim()
           .split(/\s+/)
           .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-          .join(' ') || 'Tecnico';
+          .join(' ') || 'Técnico';
       }
 
       function initials(name) {
@@ -76,8 +130,8 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
 
-        // Ãšnico requisito para ver el contenido: una sesiÃ³n de Firebase Authentication
-        // activa. Los accesos (correo + contraseÃ±a) se crean solo desde Firebase Console.
+        // Único requisito para ver el contenido: una sesión de Firebase Authentication
+        // activa. Los accesos (correo + contraseña) se crean solo desde Firebase Console.
         onAuthStateChanged(auth, (user) => {
           if (!user) { goToLogin(); return; }
 
@@ -96,287 +150,443 @@
         });
       }
     </script>
+
     <div class="min-h-screen lg:flex">
-      <aside class="flex shrink-0 flex-col border-b border-slate-200 bg-white lg:fixed lg:inset-y-0 lg:w-64 lg:border-b-0 lg:border-r">
-        <div class="h-[3px] w-full bg-gradient-to-r from-furius-500 to-elite-500"></div>
-        <div class="flex h-[77px] items-center border-b border-slate-100 px-6">
-          <!-- Reemplaza con el logo oficial cuando estÃ© disponible. -->
-          <a href="index.html" class="flex items-center gap-2.5" aria-label="Inicio del Centro Tecnico">
-            <span class="flex h-8 w-8 items-center justify-center rounded bg-graphite text-xs font-black text-white">FE</span>
-            <span><strong class="block text-sm tracking-tight text-graphite">Centro tecnico</strong><small class="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">FURIUS + ELITE</small></span>
+      <!-- Menú lateral azul marino -->
+      <aside class="sidebar-theme flex shrink-0 flex-col text-white lg:fixed lg:inset-y-0 lg:w-72 lg:border-r lg:border-navy-800/70">
+        <!-- Encabezado con logos ELITE | FURIUS y botón móvil de salida -->
+        <div class="flex h-[72px] shrink-0 items-center justify-between border-b border-white/10 px-5">
+          <a href="index.html" class="flex items-center gap-3" aria-label="Inicio del Centro Técnico">
+            <span class="inline-flex h-8 items-center justify-center rounded border-2 border-white px-2 text-xs font-black italic tracking-[0.10em] text-white">ELITE</span>
+            <span class="h-6 w-px bg-white/30"></span>
+            <span class="text-sm font-black italic tracking-[0.14em] text-white">FURIUS</span>
           </a>
+          <button id="mobile-logout-button" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-red-400 hover:bg-red-600 lg:hidden">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Salir</span>
+          </button>
         </div>
 
-        <nav class="flex gap-1 overflow-x-auto px-4 py-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:space-y-1 lg:overflow-y-auto lg:overflow-x-visible lg:px-3 lg:pb-4" aria-label="CategorÃ­as de herramientas">
-          <p class="hidden px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 lg:block">Herramientas</p>
-          <button data-category="Basica" class="category-btn whitespace-nowrap rounded-md bg-brand-50 px-3 py-2.5 text-left text-sm font-semibold text-brand-700 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-brand-200 text-[10px]">B</span>Basica</button>
-          <button data-category="Inalambricos (Brushless)" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">I</span>Inalambricos (Brushless)</button>
-          <button data-category="Pistola de calor" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">C</span>Pistola de calor</button>
-          <button data-category="Percutor" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">P</span>Percutor</button>
-          <button data-category="Rotomartillo" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">R</span>Rotomartillo</button>
-          <button data-category="Pulidora" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">P</span>Pulidora</button>
-          <button data-category="Ruteadora" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">P</span>Ruteadora</button>
-          <button data-category="Compresores" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">C</span>Compresores</button>
-          <button data-category="Sierra Circular" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">S</span>Sierra Circular </button>
-          <button data-category="Sierra Caladora" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">S</span>Sierra Caladora </button>
-          <button data-category="Lijadora" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">L</span>Lijadora </button>
-          <button data-category="Llave de impacto" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">L</span>Llave de impacto</button>
-          <button data-category="Hidrolavadoras" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">H</span>Hidrolavadoras</button>
-          <button data-category="Base magnetica" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">B</span>Base magnetica</button>
-          <button data-category="Taladro de banco" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">T</span>Taladro de banco</button>
-          <button data-category="Demoledores" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">D</span>Demoledores</button>
-          <button data-category="Saca nucleos" class="category-btn whitespace-nowrap rounded-md px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-50 lg:flex lg:w-full lg:items-center lg:gap-3"><span class="cat-icon grid h-5 w-5 place-items-center rounded border border-slate-200 text-[10px]">S</span>Saca nucleos</button>
+        <!-- Categorías de herramientas con iconos SVG únicos -->
+        <nav class="sidebar-scroll flex gap-1.5 overflow-x-auto px-3 py-3 lg:min-h-0 lg:flex-1 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:overflow-x-visible lg:py-4" aria-label="Categorías de herramientas">
+          <p class="hidden px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-300/70 lg:block">Herramientas</p>
+          <button data-category="Básica" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg bg-electric-600 px-3.5 py-2.5 text-left text-sm font-semibold text-white shadow-nav transition lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-white"></span><span>Básica</span></button>
+          <button data-category="Inalámbricos (Brushless)" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Inalámbricos (Brushless)</span></button>
+          <button data-category="Pistola de calor" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Pistola de calor</span></button>
+          <button data-category="Percutor" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Percutor</span></button>
+          <button data-category="Rotomartillo" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Rotomartillo</span></button>
+          <button data-category="Pulidora" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Pulidora</span></button>
+          <button data-category="Ruteadora" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Ruteadora</span></button>
+          <button data-category="Compresores" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Compresores</span></button>
+          <button data-category="Sierra circular" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Sierra circular</span></button>
+          <button data-category="Sierra caladora" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Sierra caladora</span></button>
+          <button data-category="Lijadora" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Lijadora</span></button>
+          <button data-category="Llave de impacto" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Llave de impacto</span></button>
+          <button data-category="Hidrolavadoras" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Hidrolavadoras</span></button>
+          <button data-category="Base magnética" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Base magnética</span></button>
+          <button data-category="Taladro de banco" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Taladro de banco</span></button>
+          <button data-category="Demoledores" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Demoledores</span></button>
+          <button data-category="Sacanúcleos" class="category-btn flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-slate-200/85 transition hover:bg-white/10 hover:text-white lg:w-full"><span class="cat-icon grid h-5 w-5 shrink-0 place-items-center text-electric-400"></span><span>Sacanúcleos</span></button>
         </nav>
 
-        <div class="hidden shrink-0 border-t border-slate-100 p-4 lg:block">
-          <div class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-500">
-            <span id="sidebar-avatar" class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-600">--</span>
-            <span id="sidebar-name" class="min-w-0 flex-1 truncate">Tecnico</span>
+        <!-- Usuario y botón visible de Cerrar sesión -->
+        <div class="hidden shrink-0 border-t border-white/10 p-4 lg:block">
+          <div class="flex items-center gap-3 rounded-lg bg-white/5 px-3 py-2.5 ring-1 ring-white/10">
+            <span id="sidebar-avatar" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[11px] font-extrabold text-navy-900">--</span>
+            <div class="min-w-0 flex-1">
+              <span id="sidebar-name" class="block truncate text-sm font-semibold text-white">Técnico</span>
+              <span class="block text-[10px] font-medium text-slate-300/80">Servicio interno</span>
+            </div>
           </div>
-          <button id="logout-button" type="button" class="mt-1 flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-xs font-semibold text-slate-400 hover:bg-slate-50 hover:text-slate-700">Cerrar sesiÃ³n</button>
+
+          <button id="logout-button" type="button" class="mt-3 flex w-full items-center justify-center gap-2.5 rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white transition hover:border-red-400 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-white/60">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Cerrar sesión</span>
+          </button>
+
+          <p class="mt-4 px-1 text-[11px] leading-4 text-slate-300/75">Capacitación que potencia nuestro servicio</p>
         </div>
       </aside>
 
-      <main class="min-w-0 flex-1 lg:ml-64">
-        <header class="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-8">
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Capacitacion tecnica</p>
-            <h1 id="page-title" class="mt-1 text-lg font-semibold tracking-tight text-graphite">Basica</h1>
+      <!-- Área principal -->
+      <main class="min-w-0 flex-1 lg:ml-72">
+        <!-- Barra superior azul marino -->
+        <header class="flex h-[72px] items-center justify-between border-b border-navy-800 bg-navy-900 px-5 text-white sm:px-8">
+          <div class="flex min-w-0 items-center gap-3">
+            <span class="hidden h-6 w-px bg-white/25 sm:block"></span>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-electric-400">Panel de Capacitación Técnica</p>
+              <h1 id="page-title" class="truncate text-lg font-bold tracking-tight text-white">Básica</h1>
+            </div>
           </div>
-          <div class="hidden text-right sm:block">
-            <p id="header-greeting" class="text-sm font-medium text-slate-700">Hola, Tecnico</p>
-            <p class="mt-0.5 text-xs text-slate-400">Contenido de servicio interno</p>
+          <div class="hidden items-center gap-3 sm:flex">
+            <div class="text-right">
+              <p id="header-greeting" class="text-sm font-semibold text-white">Hola, Técnico</p>
+              <p class="text-[11px] text-slate-300/80">Contenido de servicio interno</p>
+            </div>
+            <span class="grid h-9 w-9 place-items-center rounded-full bg-white text-navy-900" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.2 0-7.5 2.1-7.5 4.8V20h15v-1.2c0-2.7-3.3-4.8-7.5-4.8Z"/></svg>
+            </span>
           </div>
         </header>
 
-        <div class="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
-          <section aria-labelledby="module-title">
-            <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-              <div>
+        <div class="mx-auto max-w-7xl px-5 py-7 sm:px-8 sm:py-9">
+          <!-- Banner del módulo estilo Portal de Capacitaciones -->
+          <section class="hero-banner mb-8 overflow-hidden rounded-2xl shadow-panel" aria-labelledby="module-title">
+            <div class="grid items-center gap-6 px-6 py-7 sm:px-8 md:grid-cols-12">
+              <div class="md:col-span-8">
                 <p id="module-label" class="flex flex-wrap items-center gap-2"></p>
-                <h2 id="module-title" class="mt-2 text-2xl font-semibold tracking-tight text-graphite">Capacitacion basica</h2>
+                <h2 id="module-title" class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Capacitación básica</h2>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-200/90">Aprende, practica y domina la reparación de las herramientas ELITE y FURIUS. Acceso libre a videos, documentos y evaluación.</p>
+                <div class="mt-4 flex flex-wrap items-center gap-4">
+                  <span class="block h-1 w-14 rounded-full bg-electric-500"></span>
+                  <span class="text-xs font-medium text-slate-200/80">Módulo 01 · Nivel fundamental</span>
+                </div>
               </div>
-              <p class="text-sm text-slate-500">Modulo 01 · Nivel fundamental</p>
-            </div>
-
-            <!-- El reproductor se genera desde la secciÃ³n CONFIGURACIÃ“N GOOGLE DRIVE al final de este archivo. -->
-            <div id="video-container" class="overflow-hidden rounded-lg border border-slate-200 bg-slate-100"></div>
-
-            <div class="mt-4 overflow-hidden rounded-lg border border-slate-200 bg-white">
-              <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3">
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Lecciones de video</p>
-                <span id="video-count" class="text-xs font-medium text-slate-400">0 lecciones</span>
+              <div class="md:col-span-4">
+                <!-- Aquí se muestra la imagen externa de la herramienta o el plano técnico SVG de respaldo -->
+                <div id="module-image-box" class="blueprint-grid relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-navy-950/60 p-4"></div>
               </div>
-              <div id="video-list" class="divide-y divide-slate-100"></div>
             </div>
           </section>
 
-          <section class="mt-10 border-t border-slate-200 pt-8" aria-labelledby="materials-title">
-            <div class="flex items-center justify-between gap-4">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">Material de apoyo</p>
-                <h2 id="materials-title" class="mt-2 text-xl font-semibold tracking-tight text-graphite">Documentos del modulo</h2>
+          <!-- Sección de videos: reproductor + lista lateral en escritorio -->
+          <section aria-labelledby="videos-heading">
+            <div class="mb-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5">
+                <span class="h-6 w-1 rounded-full bg-electric-600"></span>
+                <h3 id="videos-heading" class="text-xl font-bold tracking-tight text-navy-900">Lecciones de video</h3>
               </div>
-              <span id="document-count" class="rounded bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500">0 archivos</span>
+              <span id="video-count" class="rounded-full border border-ice-200 bg-white px-3 py-1 text-xs font-semibold text-navy-800">0 lecciones</span>
             </div>
 
-            <!-- Los enlaces de PDF se cargan desde CONFIGURACIÃ“N GOOGLE DRIVE. -->
-            <div id="documents-list" class="mt-5 divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-panel"></div>
+            <div class="grid gap-5 lg:grid-cols-12">
+              <div class="lg:col-span-8">
+                <!-- El reproductor se genera desde la sección CONFIGURACIÓN GOOGLE DRIVE al final de este archivo. -->
+                <div id="video-container" class="overflow-hidden rounded-2xl border border-ice-200 bg-navy-950 shadow-panel"></div>
+              </div>
+
+              <div class="lg:col-span-4">
+                <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-ice-200 bg-white shadow-panel">
+                  <div class="flex items-center justify-between border-b border-ice-100 bg-ice-50/70 px-5 py-3.5">
+                    <p class="text-xs font-bold uppercase tracking-[0.14em] text-navy-900">Lista de reproducción</p>
+                    <span class="text-[11px] font-semibold text-electric-600">Acceso libre</span>
+                  </div>
+                  <div id="video-list" class="max-h-[420px] flex-1 divide-y divide-ice-100 overflow-y-auto"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sección de documentos del módulo (4 espacios listos para pegar enlaces) -->
+          <section class="mt-10" aria-labelledby="materials-title">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span class="h-6 w-1 rounded-full bg-electric-600"></span>
+                  <h3 id="materials-title" class="text-xl font-bold tracking-tight text-navy-900">Documentos del módulo</h3>
+                </div>
+                <p class="mt-1 pl-3.5 text-xs text-slate-500">Despiece, listado de partes, lanzamientos y material externo.</p>
+              </div>
+              <span id="document-count" class="rounded-full border border-ice-200 bg-white px-3 py-1 text-xs font-semibold text-navy-800">0 de 4 disponibles</span>
+            </div>
+
+            <!-- Los enlaces se cargan desde CONFIGURACIÓN GOOGLE DRIVE. -->
+            <div id="documents-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+          </section>
+
+          <!-- Sección de evaluación general de capacitación (Google Forms) -->
+          <section class="mt-10" aria-labelledby="evaluation-title">
+            <div class="mb-4 flex items-center gap-2.5">
+              <span class="h-6 w-1 rounded-full bg-electric-600"></span>
+              <h3 id="evaluation-title" class="text-xl font-bold tracking-tight text-navy-900">Evaluación general de capacitación</h3>
+            </div>
+            <div id="evaluation-container"></div>
           </section>
         </div>
       </main>
     </div>
 
     <script>
-      // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ CONFIGURACIÃ“N GOOGLE DRIVE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      // Cada objeto dentro de "videos" representa una lecciÃ³n. Puedes agregar tantos como necesites.
-      // Para cada video, pega SOLO el ID de Drive. Ejemplo de enlace copiado:
-      // https://drive.google.com/file/d/1AbCDefGhIJkLMnOPqRsTuvWXyz/view?usp=drive_link
-      // El ID es: 1AbCDefGhIJkLMnOPqRsTuvWXyz
-      //
-      // Para documentos PDF pega el enlace completo de Drive en "url".
-      // En Drive: clic derecho en el archivo > Compartir > copiar enlace.
-      // El archivo debe tener permiso de lector para las personas que usarÃ¡n el portal.
+      // ───────────────────── ICONOS SVG POR HERRAMIENTA ─────────────────────
+      const TOOL_ICONS = {
+        'Básica': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+        'Inalámbricos (Brushless)': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10l3-2h3v5h-3l-3-2"/><path d="M8 9v6l-2 4h5l1-4v-6"/><line x1="19" y1="8.5" x2="22" y2="8.5"/><path d="M14 14l-1.5 3h2L13 20"/></svg>`,
+        'Pistola de calor': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h9l3-1v4l-3-1H8v8H5v-8"/><path d="M18 6c1 1 1 2 0 3"/><path d="M21 5c1 1.5 1 3.5 0 5"/></svg>`,
+        'Percutor': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9v5H9v7H6v-7H3z"/><path d="M12 9h4v3h-4z"/><line x1="16" y1="10.5" x2="21" y2="10.5"/><line x1="19" y1="6.5" x2="21" y2="5"/><line x1="19" y1="14.5" x2="21" y2="16"/></svg>`,
+        'Rotomartillo': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="6" rx="1"/><path d="M5 12l-1 7h3l1-7"/><path d="M12 12v4"/><path d="M14 8h4v2h-4z"/><path d="M18 9h4"/><line x1="14" y1="15" x2="18" y2="15"/></svg>`,
+        'Pulidora': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="14.5" r="4.5"/><circle cx="7.5" cy="14.5" r="1.2"/><path d="M10.5 11.5L16 6l3 3-5.5 5.5"/><path d="M17.5 7.5L21 4"/></svg>`,
+        'Ruteadora': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="8" rx="1.5"/><path d="M5 10h3M16 10h3"/><path d="M7 12v6M17 12v6"/><rect x="4" y="18" width="16" height="2.5" rx="1"/><path d="M12 12v6"/></svg>`,
+        'Compresores': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="7" rx="3.5"/><path d="M8 10V7h8v3"/><circle cx="12" cy="5" r="1.5"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>`,
+        'Sierra circular': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>`,
+        'Sierra caladora': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V9a4 4 0 0 1 4-4h7a3 3 0 0 1 3 3v8H4z"/><path d="M8 10h6"/><path d="M18 16l2 2v2h-6"/><line x1="15" y1="16" x2="15" y2="21.5"/><line x1="15" y1="18.5" x2="16.3" y2="18.5"/></svg>`,
+        'Lijadora': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="16" height="4" rx="1"/><path d="M7 14l2-6h6l2 6"/><path d="M9 5h6"/><path d="M6 21h4M14 21h4"/></svg>`,
+        'Llave de impacto': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10v6H4z"/><path d="M6 13l-1 7h4l1-7"/><rect x="14" y="8" width="5" height="4" rx="0.5"/><line x1="19" y1="10" x2="21.5" y2="10"/><line x1="7" y1="10" x2="11" y2="10"/></svg>`,
+        'Hidrolavadoras': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l4-4h4v3l-4 4z"/><line x1="11" y1="12" x2="17" y2="6"/><path d="M18 4l3-1M19 7l3 0M18 9l2 2"/></svg>`,
+        'Base magnética': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="17" width="14" height="3.5" rx="1"/><path d="M15 4v13"/><path d="M9 5h6v7H9z"/><path d="M11 12v3.5"/><path d="M7 17v-1.5M17 17v-1.5"/></svg>`,
+        'Taladro de banco': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="19" width="16" height="2.5" rx="0.5"/><line x1="7" y1="19" x2="7" y2="5"/><path d="M7 6h10v4H7z"/><path d="M14 10v4"/><path d="M12 14h4M7 15h8"/></svg>`,
+        'Demoledores': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12"/><rect x="8.5" y="4" width="7" height="10" rx="1.5"/><path d="M10.5 14h3v2h-3z"/><path d="M12 16v5"/><line x1="9" y1="21" x2="15" y2="21"/></svg>`,
+        'Sacanúcleos': `<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="5.5" ry="2.2"/><path d="M6.5 7v10c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V7"/><path d="M8.5 18.8v1.7M12 19.2v2M15.5 18.8v1.7"/><line x1="12" y1="2.5" x2="12" y2="7"/></svg>`
+      };
+
+      const DOC_META = {
+        'Despiece': {
+          badge: 'DESPIECE',
+          color: 'bg-electric-600/10 text-electric-700 border-electric-600/20',
+          icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+        },
+        'Partes': {
+          badge: 'PARTES',
+          color: 'bg-navy-900/10 text-navy-900 border-navy-900/20',
+          icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>`
+        },
+        'Lanzamiento': {
+          badge: 'LANZAMIENTO',
+          color: 'bg-sky-600/10 text-sky-700 border-sky-600/20',
+          icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`
+        },
+        'Externo': {
+          badge: 'EXTERNO',
+          color: 'bg-indigo-600/10 text-indigo-700 border-indigo-600/20',
+          icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
+        }
+      };
+
+      // Helper para crear los 4 espacios estándar de documentos en cada módulo
+      function defaultDocuments() {
+        return [
+          { type: 'Despiece', title: 'Despiece', detail: 'PDF · Pega aquí el enlace del despiece', url: '' },
+          { type: 'Partes', title: 'Listado de partes', detail: 'PDF / Excel · Pega aquí el enlace', url: '' },
+          { type: 'Lanzamiento', title: 'Lanzamientos', detail: 'Ficha / Presentación · Pega aquí el enlace', url: '' },
+          { type: 'Externo', title: 'Material externo', detail: 'Enlace web / Guía · Pega aquí el enlace', url: '' }
+        ];
+      }
+
+      // ───────────────────── CONFIGURACIÓN GOOGLE DRIVE ─────────────────────
+      // - "image": pega la URL directa (.jpg/.png/.webp) de la foto de la herramienta.
+      //   Si se deja vacía o falla la carga, se muestra la ilustración SVG de respaldo.
+      // - "videos": pega SOLO el ID de Drive. Ejemplo:
+      //   https://drive.google.com/file/d/1AbCDefGhIJkLMnOPqRsTuvWXyz/view?usp=drive_link
+      //   El ID es: 1AbCDefGhIJkLMnOPqRsTuvWXyz
+      // - "documents": pega el enlace completo en "url" para despiece, listado de partes,
+      //   lanzamientos y material externo.
+      // - "evaluationUrl": pega el enlace de Google Forms de evaluación del módulo.
       const driveContent = {
-        'Basica': { brand: 'FURIUS + ELITE', 
-        module: 'Capacitacion basica', 
-        videos: [
+        'Básica': {
+          brand: 'FURIUS + ELITE',
+          module: 'Capacitación básica',
+          image: '', // Pega aquí la URL de imagen de la herramienta
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [],
+          documents: defaultDocuments()
+        },
 
-        ], documents: [] },
-        
-        
-        
-        'Inalambricos (Brushless)': { brand: 'FURIUS + ELITE',
-         module: 'Diagnostico y reparacion', 
-         videos: [
+        'Inalámbricos (Brushless)': {
+          brand: 'FURIUS + ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [],
+          documents: defaultDocuments()
+        },
 
-         ], documents: [] },
-        
-        
-        
-        
-        'Pistola de calor': { brand: 'FURIUS + ELITE',
-         module: 'Diagnostico y reparacion', 
-         videos: [
-        { title: 'Inspeccion fisica', id: '16bNPNs-8_W13j71Jd_UD6w8D3_Svhsjq' },
-        { title: 'Pruebas fisicas', id: '1vJRRam_DCJl2okUv_QMp_vwig2wtZojl' },
-        { title: 'Desmontaje', id: '1AaQ5-tc2_B7tlbjt1-MASdRMYY0RgtmV' },
-        { title: 'Inspeccion electrica', id: '1NA655-H7g5AtMuzezdeTKWu-uOFBB_RR' },
-        { title: 'Ensamble', id: '1eNqIYVXV0prlylawOdlDIZQNOJS0hgeu' },
-        { title: 'Pruebas', id: '1UdCPLwMmdFog9lMmYdUI2tL5Pr0mbKQG' }
-        
-         ], documents: [] },
-        
-        
+        'Pistola de calor': {
+          brand: 'FURIUS + ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfk6hc-yATxdqY5d-ubVQb8tPjOk6dHmaJSo1RG7ZG3Mpkp7A/viewform?usp=header',
+          videos: [
+            { title: 'Inspección física', id: '16bNPNs-8_W13j71Jd_UD6w8D3_Svhsjq' },
+            { title: 'Pruebas físicas', id: '1vJRRam_DCJl2okUv_QMp_vwig2wtZojl' },
+            { title: 'Desmontaje', id: '1AaQ5-tc2_B7tlbjt1-MASdRMYY0RgtmV' },
+            { title: 'Inspección eléctrica', id: '1NA655-H7g5AtMuzezdeTKWu-uOFBB_RR' },
+            { title: 'Ensamble', id: '1eNqIYVXV0prlylawOdlDIZQNOJS0hgeu' },
+            { title: 'Pruebas', id: '1UdCPLwMmdFog9lMmYdUI2tL5Pr0mbKQG' }
+          ],
+          documents: defaultDocuments()
+        },
 
-
-        'Percutor': { 
-        brand: 'FURIUS + ELITE',
-        module: 'Diagnostico y reparacion', 
-        videos: [
-          { title: 'Desarme y revision de componentes sistema 1', id: '1PBANP-gbD2rgsX8M6Dit8Uw5EhwotDCC' },
-        { title: 'Desarme y revision de componentes sistema 2', id: '1hjl6aoDnq6mQO_d3jUkRDVqaGqihK-a_' },
-        { title: 'Desarme y revision de componentes sistema 3', id: '1kYB7wVNST6wpj2v863G27RZfaarDZWWN' }
-      ], documents: [] },
-
-
+        'Percutor': {
+          brand: 'FURIUS + ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSekJUiAFvdv_wqM4u5bVarR2nWxv1w0KX_93t7MLayVSGkISg/viewform?usp=header',
+          videos: [
+            { title: 'Desarme y revisión de componentes - sistema 1', id: '1PBANP-gbD2rgsX8M6Dit8Uw5EhwotDCC' },
+            { title: 'Desarme y revisión de componentes - sistema 2', id: '1hjl6aoDnq6mQO_d3jUkRDVqaGqihK-a_' },
+            { title: 'Desarme y revisión de componentes - sistema 3', id: '1kYB7wVNST6wpj2v863G27RZfaarDZWWN' }
+          ],
+          documents: defaultDocuments()
+        },
 
         'Rotomartillo': {
           brand: 'FURIUS + ELITE',
-          module: 'Diagnostico y reparacion',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScJIb-uK3hownAw_6A3wF2q4C0NA4TnulGgAe66-JEWImERQQ/viewform?usp=header',
           videos: [
-            { title: 'Desarme y revision de componentes sistema excentrico', id: '17P90QrBYP5fa1AQx4RQczACJ3pCS9lkf' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
-            { title: 'Desarme y revision de componentes sistema ElectroNeum 1', id: '1Iy7hkeJVG1JXzHMkVppuCdpjnb6lGPwD' },
-            { title: 'Desarme y revision de componentes sistema ElectroNeum 2', id: '1mJ81YKcmz_gIJX3yWYqXR-es-a_UhVEt' }
+            { title: 'Desarme y revisión de componentes - sistema excéntrico', id: '17P90QrBYP5fa1AQx4RQczACJ3pCS9lkf' },
+            { title: 'Desarme y revisión de componentes - sistema electroneumático 1', id: '1Iy7hkeJVG1JXzHMkVppuCdpjnb6lGPwD' },
+            { title: 'Desarme y revisión de componentes - sistema electroneumático 2', id: '1mJ81YKcmz_gIJX3yWYqXR-es-a_UhVEt' }
           ],
           documents: [
-            { title: 'Manual de servicio y despiece', detail: 'PDF Â· Pendiente de enlace', url: '' },
-            { title: 'Lista de verificacion para diagnÃ³stico', detail: 'PDF Â· Pendiente de enlace', url: '' },
-            { title: 'Presentacion: conjunto de percusion', detail: 'PDF Â· Pendiente de enlace', url: '' }
+            { type: 'Despiece', title: 'Despiece', detail: 'Manual de servicio y despiece · Pega aquí el enlace', url: '' },
+            { type: 'Partes', title: 'Listado de partes', detail: 'PDF / Excel · Pega aquí el enlace', url: '' },
+            { type: 'Lanzamiento', title: 'Lanzamientos', detail: 'Presentación: conjunto de percusión · Pega aquí el enlace', url: '' },
+            { type: 'Externo', title: 'Material externo', detail: 'Lista de verificación para diagnóstico · Pega aquí el enlace', url: '' }
           ]
         },
 
-
-
-        'Pulidora': { brand: 'ELITE',
-        module: 'Diagnostico y reparacion',
-        videos: [
-          { title: 'Diagnostico y reparacion Pulidoras 4-1/2"', id: '1IHH_1ApvHk4FR27vM7EFBZaw3wNVhGLw' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
-            { title: 'Diagnostico y reparacion Pulidoras 9 y 7"', id: '1OaeOA_m9VIyYpnKK7joH9bFnaT8qAtMP' },
-            { title: '', id: '' }
-        ], documents: [] },
-
-
-        'Ruteadora': { brand: 'ELITE',
-         module: 'Diagnostico y reparacion', 
-         videos: [
-         { title: 'Diagnostico y caracteristicas', id: '1RoWj5hfcQxwc161lKtjRj5kzOO5M-oSz' }
-         ], documents: [] },
-        
-        
-        
-        'Compresores': { brand: 'ELITE + FURIUS',
-         module: 'Diagnostico y reparacion', 
-         videos: [
-
-         ], documents: [] },
-        
-
-       'Sierra Circular': { brand: 'ELITE', 
-       module: 'Diagnostico y reparacion',
-        videos: [
-          { title: 'Caracteristicas tecnicas', id: '1w05ZDgOwMBdFPNIzJgPQkg45bssMseLk' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
-            { title: 'Diagnostico y reparacion ', id: '1K7tRZp0CfltMPu0L9vP076alZFek8-Zv' },
-            { title: 'Ensamblaje', id: '1BZzXgoetdrE-Aq0lWUWSPL2Ypb5lU5r1' }
-
-        ], 
-        documents: [] },
-
-
-
-       'Sierra Caladora': { brand: 'ELITE', 
-       module: 'Diagnostico y reparacion',
-        videos: [
-          { title: 'Introduccion', id: '1VNUboGgTuxdDGVUWGcLrDeyMqzrxdtDJ' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
-            { title: 'Diagnostico', id: '1wNQ-S5VE3AKHnrJtvnJVAEGCcvkq2iOc' },
-            { title: 'Ensamble', id: '1UirTgHH6Qqmef8IYj4cKiqrvZbwBqfH5' }
-
-        ], 
-        documents: [] },
-
-
-       'Lijadora': { brand: 'ELITE', 
-       module: 'Diagnostico y reparacion',
-        videos: [
-          { title: 'Diagnostico y reparacion', id: '1nx6oVgjnTDE3hLESGAx_O5zxYiLYzalG' }
-                  
-
-        ], 
-        documents: [] },
-
-
-        
-
-        'Llave de impacto': { brand: 'FURIUS', 
-        module: 'Diagnostico y reparacion', 
-        videos: [
-
-        ], documents: [] },
-        
-
-        
-        'Hidrolavadoras': { brand: 'ELITE', 
-        module: 'Diagnostico y reparacion', 
-        videos: [
-
-        ], documents: [] },
-        
-        
-
-        'Base magnÃ©tica': { brand: 'FURIUS', 
-        module:'Diagnostico y reparacion', 
-        videos: [
-          { title: 'Inspeccion fisica', id: '1_DVjjuSXjXffabk1R2aBBIutz5S6Oo0S' }, // PEGA AQUÃ EL ID DEL VIDEO DE DRIVE
-            { title: 'Da±os frecuentes', id: '1JuZaVBnRz8GSUD3E4XvO1k-bHAHej8ez' },
-            { title: 'Recomendaciones', id: '1_3_Yp1OIgWbUtHXOcRBXhmtxJS3VChHL' }
-
-        ], documents: [] },
-        
-
-        
-        'Taladro de banco': { brand: 'ELITE', 
-        module: 'Diagnostico y reparacion', 
-        videos: [
-
-        ], documents: [] },
-        
-        
-
-        'Demoledores': { brand: 'FURIUS',
-         module: 'Diagnostico y reparacion',
+        'Pulidora': {
+          brand: 'ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSehiJ6jGATInJWWDvYLneCxLNwXDZgTFgKRSLBRbM71kG9IGA/viewform?usp=header',
           videos: [
-            { title: 'Inspeccion HEX 28mm', id: '1xkK8AoJRmIYMLRR5kgI6pRIVEHFlakrD' },
-            { title: 'Motor y engranajes HEX 28mm', id: '1u-JqEP0BUJ01ps6gw8vMkGVDEi1S_lLy' },
-            { title: 'Montaje HEX 28mm', id: '1WW9-dgVvOI6z9QBow5Ateh1QYRtCko7C' },
-            { title: 'Introduccion Hex 30mm', id: '189GzFSTpsvtShUTw-QItW9a-i7Bkufrl' },
+            { title: 'Diagnóstico y reparación de pulidoras 4-1/2"', id: '1IHH_1ApvHk4FR27vM7EFBZaw3wNVhGLw' },
+            { title: 'Diagnóstico y reparación de pulidoras 9" y 7"', id: '1OaeOA_m9VIyYpnKK7joH9bFnaT8qAtMP' },
+            { title: '', id: '' }
+          ],
+          documents: defaultDocuments()
+        },
+
+        'Ruteadora': {
+          brand: 'ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSclPjo9Z-6C7Zmg381hbRJnJLkm29VVzfgGynvc5ZdgaXUCcg/viewform?usp=header',
+          videos: [
+            { title: 'Diagnóstico y características', id: '1RoWj5hfcQxwc161lKtjRj5kzOO5M-oSz' }
+          ],
+          documents: defaultDocuments()
+        },
+
+        'Compresores': {
+          brand: 'ELITE + FURIUS',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [],
+          documents: defaultDocuments()
+        },
+
+        'Sierra circular': {
+          brand: 'ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeqiQceqL9hApd90kyhyXcfHkNdS79m7A84Iern5sxa_ZF6pQ/viewform?usp=header',
+          videos: [
+            { title: 'Características técnicas', id: '1w05ZDgOwMBdFPNIzJgPQkg45bssMseLk' },
+            { title: 'Diagnóstico y reparación', id: '1K7tRZp0CfltMPu0L9vP076alZFek8-Zv' },
+            { title: 'Ensamblaje', id: '1BZzXgoetdrE-Aq0lWUWSPL2Ypb5lU5r1' }
+          ],
+          documents: defaultDocuments()
+        },
+
+        'Sierra caladora': {
+          brand: 'ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [
+            { title: 'Introducción', id: '1VNUboGgTuxdDGVUWGcLrDeyMqzrxdtDJ' },
+            { title: 'Diagnóstico', id: '1wNQ-S5VE3AKHnrJtvnJVAEGCcvkq2iOc' },
+            { title: 'Ensamble', id: '1UirTgHH6Qqmef8IYj4cKiqrvZbwBqfH5' }
+          ],
+          documents: defaultDocuments()
+        },
+
+        'Lijadora': {
+          brand: 'ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfeYe8v-uLyBJObyLNRX0tuQrh-Z-F166D_4_TD2g80NfMRHw/viewform?usp=header',
+          videos: [
+            { title: 'Diagnóstico y reparación', id: '1nx6oVgjnTDE3hLESGAx_O5zxYiLYzalG' }
+          ],
+          documents: defaultDocuments()
+        },
+
+        'Llave de impacto': {
+          brand: 'FURIUS',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [],
+          documents: defaultDocuments()
+        },
+
+        'Hidrolavadoras': {
+          brand: 'ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [],
+          documents: defaultDocuments()
+        },
+
+        'Base magnética': {
+          brand: 'FURIUS',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [
+            { title: 'Inspección física', id: '1_DVjjuSXjXffabk1R2aBBIutz5S6Oo0S' },
+            { title: 'Esquema de conexiones', id: '1nc9yvRMceSWDgow560YuddVDkMeWhAWg' },
+            { title: 'Pruebas de funcionamiento', id: '19y_DJU6USRz_oiovnwhng2_81eg7jGTt' },
+            { title: 'Fallas frecuentes', id: '1JuZaVBnRz8GSUD3E4XvO1k-bHAHej8ez' },
+            { title: 'Recomendaciones', id: '1_3_Yp1OIgWbUtHXOcRBXhmtxJS3VChHL' },
+            { title: 'Accesorios', id: '1Hqc6-43GSPM0ggutHek9Kv_Ya208fJme' }
+          ],
+          documents: defaultDocuments()
+        },
+
+        'Taladro de banco': {
+          brand: 'ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [],
+          documents: defaultDocuments()
+        },
+
+        'Demoledores': {
+          brand: 'FURIUS',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [
+            { title: 'Inspección HEX 28 mm', id: '1xkK8AoJRmIYMLRR5kgI6pRIVEHFlakrD' },
+            { title: 'Motor y engranajes HEX 28 mm', id: '1u-JqEP0BUJ01ps6gw8vMkGVDEi1S_lLy' },
+            { title: 'Montaje HEX 28 mm', id: '1WW9-dgVvOI6z9QBow5Ateh1QYRtCko7C' },
+            { title: 'Introducción HEX 30 mm', id: '189GzFSTpsvtShUTw-QItW9a-i7Bkufrl' },
             { title: 'Picador ligero SDS Max', id: '13DpDQGvoBFf0bobarlKDxI96aEm_OAH7' },
-            { title: 'Inspeccion Elec y Mec SDS Max', id: '1IEhNsdUXJWvmIr0rLEoykvG72_W-S7PQ' },
+            { title: 'Inspección eléctrica y mecánica SDS Max', id: '1IEhNsdUXJWvmIr0rLEoykvG72_W-S7PQ' },
             { title: 'Montaje SDS Max', id: '15aBs23ghcRlamHzEznmApeOyZz-kP_94' }
+          ],
+          documents: defaultDocuments()
+        },
 
-          ], 
-          documents: [] },
-        
-        
-
-        'Saca nucleos': { brand: 'ELITE', module: 'Diagnostico y reparacion', videos: [], documents: [] }
+        'Sacanúcleos': {
+          brand: 'ELITE',
+          module: 'Diagnóstico y reparación',
+          image: '',
+          evaluationUrl: '', // Pega aquí el enlace de Google Forms de evaluación
+          videos: [],
+          documents: defaultDocuments()
+        }
       };
-      // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ FIN CONFIGURACIÃ“N GOOGLE DRIVE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ─────────────────── FIN CONFIGURACIÓN GOOGLE DRIVE ───────────────────
 
       window.driveContent = driveContent;
 
+      function escapeAttr(text) {
+        return String(text || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
       const BRAND_STYLES = {
-        FURIUS: { chip: 'border-furius-200 bg-furius-50 text-furius-700', dot: 'border-furius-300 bg-furius-50 text-furius-700' },
-        ELITE: { chip: 'border-elite-200 bg-elite-50 text-elite-700', dot: 'border-elite-300 bg-elite-50 text-elite-700' }
+        FURIUS: 'border-white/40 bg-white/15 text-white',
+        ELITE: 'border-electric-400/60 bg-electric-600/85 text-white'
       };
 
       function brandTokens(brandString) {
@@ -385,8 +595,8 @@
 
       function brandChipsHTML(brandString) {
         return brandTokens(brandString).map((token) => {
-          const style = BRAND_STYLES[token] || { chip: 'border-slate-200 bg-slate-50 text-slate-600' };
-          return `<span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${style.chip}">${token}</span>`;
+          const style = BRAND_STYLES[token] || 'border-white/30 bg-white/10 text-white';
+          return `<span class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.1em] ${style}">${token}</span>`;
         }).join('');
       }
 
@@ -394,28 +604,80 @@
       const pageTitle = document.querySelector('#page-title');
       const moduleLabel = document.querySelector('#module-label');
       const moduleTitle = document.querySelector('#module-title');
+      const moduleImageBox = document.querySelector('#module-image-box');
       const videoContainer = document.querySelector('#video-container');
       const videoList = document.querySelector('#video-list');
       const videoCount = document.querySelector('#video-count');
       const documentsList = document.querySelector('#documents-list');
       const documentCount = document.querySelector('#document-count');
+      const evaluationContainer = document.querySelector('#evaluation-container');
       const selectedVideo = {};
+
+      // Enlaza el botón móvil de cierre de sesión al botón principal de Firebase
+      const mobileLogoutBtn = document.querySelector('#mobile-logout-button');
+      if (mobileLogoutBtn) {
+        mobileLogoutBtn.addEventListener('click', () => {
+          document.querySelector('#logout-button')?.click();
+        });
+      }
+
+      function renderToolImage(category, content) {
+        const fallbackHTML = `
+          <div class="flex flex-col items-center justify-center gap-2 text-center">
+            <div class="h-16 w-16 text-electric-400 drop-shadow-[0_0_16px_rgba(45,142,255,0.45)]">
+              ${TOOL_ICONS[category] || TOOL_ICONS['Básica']}
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-200/80">${category}</span>
+          </div>`;
+
+        if (content.image && content.image.trim()) {
+          moduleImageBox.innerHTML = `
+            <img src="${escapeAttr(content.image.trim())}" alt="${escapeAttr(category)}" class="h-full w-full rounded-lg object-contain" />`;
+          const img = moduleImageBox.querySelector('img');
+          img.addEventListener('error', () => {
+            moduleImageBox.innerHTML = fallbackHTML;
+          });
+        } else {
+          moduleImageBox.innerHTML = fallbackHTML;
+        }
+      }
 
       function renderVideos(category) {
         const videos = driveContent[category].videos.filter((video) => video.id.trim());
         const selectedIndex = Math.min(selectedVideo[category] || 0, Math.max(videos.length - 1, 0));
         selectedVideo[category] = selectedIndex;
-        videoCount.textContent = `${videos.length} ${videos.length === 1 ? 'leccion' : 'lecciones'}`;
+        videoCount.textContent = `${videos.length} ${videos.length === 1 ? 'lección' : 'lecciones'}`;
 
         if (!videos.length) {
-          videoContainer.innerHTML = `<div class="flex aspect-video items-center justify-center"><div class="max-w-xs px-6 text-center"><span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white text-brand-600 shadow-sm">â–¶</span><h3 class="mt-4 text-sm font-semibold text-slate-700">Video pendiente de cargar</h3><p class="mt-1.5 text-xs leading-5 text-slate-500">Agrega uno o mÃ¡s IDs de Google Drive en la configuraciÃ³n de este archivo.</p></div></div>`;
-          videoList.innerHTML = '<p class="px-5 py-4 text-sm text-slate-400">AÃºn no hay lecciones disponibles para esta categorÃ­a.</p>';
+          videoContainer.innerHTML = `
+            <div class="flex aspect-video items-center justify-center bg-gradient-to-br from-navy-950 to-navy-900 text-white">
+              <div class="max-w-xs px-6 text-center">
+                <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white/10 text-electric-400 ring-1 ring-white/20">
+                  <svg class="h-6 w-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+                <h4 class="mt-4 text-sm font-bold text-white">Video pendiente de cargar</h4>
+                <p class="mt-1.5 text-xs leading-5 text-slate-300/85">Agrega uno o más IDs de Google Drive en la configuración de este archivo.</p>
+              </div>
+            </div>`;
+          videoList.innerHTML = '<p class="px-5 py-8 text-center text-sm text-slate-400">Aún no hay lecciones disponibles para esta categoría.</p>';
           return;
         }
 
         const currentVideo = videos[selectedIndex];
-        videoContainer.innerHTML = `<iframe class="aspect-video w-full" src="https://drive.google.com/file/d/${currentVideo.id}/preview" title="Video de capacitaciÃ³n: ${currentVideo.title}" allow="autoplay" allowfullscreen></iframe>`;
-        videoList.innerHTML = videos.map((video, index) => `<button type="button" data-video-index="${index}" class="flex w-full items-center gap-4 px-5 py-3.5 text-left transition hover:bg-slate-50 ${index === selectedIndex ? 'bg-brand-50' : ''}"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full ${index === selectedIndex ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-500'} text-[10px] font-bold">${String(index + 1).padStart(2, '0')}</span><span class="min-w-0 flex-1"><strong class="block truncate text-sm ${index === selectedIndex ? 'text-brand-700' : 'text-slate-700'}">${video.title}</strong><small class="mt-0.5 block text-xs text-slate-400">Video de capacitaciÃ³n</small></span><span class="text-sm ${index === selectedIndex ? 'text-brand-600' : 'text-slate-300'}">${index === selectedIndex ? 'Reproduciendo' : 'â€º'}</span></button>`).join('');
+        videoContainer.innerHTML = `<iframe class="aspect-video w-full bg-black" src="https://drive.google.com/file/d/${currentVideo.id}/preview" title="Video de capacitación: ${escapeAttr(currentVideo.title)}" allow="autoplay" allowfullscreen></iframe>`;
+
+        videoList.innerHTML = videos.map((video, index) => {
+          const active = index === selectedIndex;
+          return `
+            <button type="button" data-video-index="${index}" class="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition ${active ? 'bg-electric-600/10' : 'hover:bg-ice-50'}">
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-bold ${active ? 'bg-electric-600 text-white shadow-sm' : 'bg-ice-100 text-navy-900'}">${String(index + 1).padStart(2, '0')}</span>
+              <span class="min-w-0 flex-1">
+                <strong class="block truncate text-sm ${active ? 'font-bold text-electric-700' : 'font-medium text-navy-900'}">${video.title}</strong>
+                <small class="mt-0.5 block text-[11px] text-slate-500">Video de capacitación</small>
+              </span>
+              <span class="shrink-0 text-xs font-semibold ${active ? 'text-electric-600' : 'text-slate-400'}">${active ? 'Viendo' : '›'}</span>
+            </button>`;
+        }).join('');
 
         videoList.querySelectorAll('[data-video-index]').forEach((button) => {
           button.addEventListener('click', () => {
@@ -425,55 +687,119 @@
         });
       }
 
-      function renderContent(category) {
-        const content = driveContent[category];
-        pageTitle.textContent = category;
-        moduleLabel.innerHTML = `${brandChipsHTML(content.brand)}<span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">${category}</span>`;
-        moduleTitle.textContent = content.module;
+      function renderDocuments(content) {
+        const docs = content.documents || [];
+        const readyCount = docs.filter((doc) => doc.url && doc.url.trim()).length;
+        documentCount.textContent = `${readyCount} de ${docs.length} disponibles`;
 
-        renderVideos(category);
+        documentsList.innerHTML = docs.map((doc) => {
+          const meta = DOC_META[doc.type] || DOC_META['Externo'];
+          const hasUrl = doc.url && doc.url.trim();
+          const cardContent = `
+            <div class="flex items-start justify-between gap-2">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${meta.color}">${meta.icon}</span>
+              <span class="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${hasUrl ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-ice-100 text-slate-500'}">${hasUrl ? 'Disponible' : 'Pendiente'}</span>
+            </div>
+            <div class="mt-4">
+              <h4 class="text-sm font-bold text-navy-900">${doc.title}</h4>
+              <p class="mt-1 text-xs leading-5 text-slate-500">${doc.detail}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ice-100">
+              ${hasUrl
+                ? `<span class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-electric-600 px-3 py-2 text-xs font-semibold text-white transition group-hover:bg-electric-700"><span>Abrir documento</span><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>`
+                : `<span class="inline-flex w-full items-center justify-center rounded-lg bg-ice-100 px-3 py-2 text-xs font-semibold text-slate-400">Enlace por agregar</span>`
+              }
+            </div>`;
 
-        documentCount.textContent = `${content.documents.length} ${content.documents.length === 1 ? 'archivo' : 'archivos'}`;
-        documentsList.innerHTML = content.documents.length
-          ? content.documents.map((document) => document.url
-            ? `<a href="${document.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 px-5 py-4 transition hover:bg-slate-50"><span class="grid h-9 w-9 shrink-0 place-items-center rounded border border-red-100 bg-red-50 text-[10px] font-bold text-red-600">PDF</span><span class="min-w-0 flex-1"><strong class="block truncate text-sm font-medium text-slate-700">${document.title}</strong><small class="mt-1 block text-xs text-slate-400">${document.detail}</small></span><span class="text-sm font-medium text-brand-600">Abrir</span></a>`
-            : `<div class="flex items-center gap-4 px-5 py-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-400">PDF</span><span class="min-w-0 flex-1"><strong class="block truncate text-sm font-medium text-slate-600">${document.title}</strong><small class="mt-1 block text-xs text-slate-400">${document.detail}</small></span><span class="text-xs font-medium text-slate-400">Pendiente</span></div>`
-          ).join('')
-          : '<p class="px-5 py-8 text-center text-sm text-slate-400">AÃºn no hay documentos para esta categorÃ­a.</p>';
+          return hasUrl
+            ? `<a href="${escapeAttr(doc.url.trim())}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-ice-200 bg-white p-5 shadow-panel transition hover:-translate-y-0.5 hover:border-electric-400">${cardContent}</a>`
+            : `<div class="flex flex-col justify-between rounded-2xl border border-ice-200 bg-white p-5 shadow-panel">${cardContent}</div>`;
+        }).join('');
       }
 
+      function renderEvaluation(category, content) {
+        const evalUrl = (content.evaluationUrl || '').trim();
+        if (evalUrl) {
+          evaluationContainer.innerHTML = `
+            <div class="flex flex-col justify-between gap-5 rounded-2xl border border-ice-200 border-l-4 border-l-electric-600 bg-white p-6 shadow-panel sm:flex-row sm:items-center sm:p-7">
+              <div class="flex items-start gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-electric-600/10 text-electric-600">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <div>
+                  <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">Evaluación disponible</span>
+                  <h4 class="mt-1.5 text-base font-bold text-navy-900">Evaluación: ${category}</h4>
+                  <p class="mt-1 text-sm text-slate-500">Al finalizar los videos y revisar los documentos de apoyo, presenta el formulario de evaluación general en Google Forms.</p>
+                </div>
+              </div>
+              <a href="${escapeAttr(evalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-electric-600 px-6 py-3.5 text-sm font-semibold text-white shadow-nav transition hover:bg-electric-700 focus:outline-none focus:ring-2 focus:ring-electric-600 focus:ring-offset-2">
+                <span>Presentar evaluación</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>`;
+        } else {
+          evaluationContainer.innerHTML = `
+            <div class="flex flex-col justify-between gap-4 rounded-2xl border border-dashed border-ice-200 bg-white p-6 shadow-panel sm:flex-row sm:items-center sm:p-7">
+              <div class="flex items-start gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-ice-100 text-slate-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <div>
+                  <span class="inline-flex items-center rounded-full bg-ice-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">Pendiente de enlace</span>
+                  <h4 class="mt-1.5 text-base font-bold text-navy-900">Evaluación: ${category}</h4>
+                  <p class="mt-1 text-sm text-slate-500">Aún no se ha asignado el enlace de Google Forms para este módulo. Agrégalo en el campo <code class="rounded bg-ice-100 px-1.5 py-0.5 text-xs font-semibold text-navy-900">evaluationUrl</code>.</p>
+                </div>
+              </div>
+              <span class="inline-flex shrink-0 items-center justify-center rounded-lg bg-ice-100 px-5 py-3 text-xs font-bold uppercase tracking-wide text-slate-400">Próximamente</span>
+            </div>`;
+        }
+      }
+
+      function renderContent(category) {
+        const content = driveContent[category];
+        if (!content) return;
+        pageTitle.textContent = category;
+        moduleLabel.innerHTML = `${brandChipsHTML(content.brand)}<span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-200/85">${category}</span>`;
+        moduleTitle.textContent = content.module;
+
+        renderToolImage(category, content);
+        renderVideos(category);
+        renderDocuments(content);
+        renderEvaluation(category, content);
+      }
+
+      // Asigna los iconos SVG y los eventos de cambio de categoría
       buttons.forEach((button) => {
+        const category = button.dataset.category;
+        const iconSpan = button.querySelector('.cat-icon');
+        if (iconSpan) {
+          iconSpan.innerHTML = TOOL_ICONS[category] || TOOL_ICONS['Básica'];
+        }
+
         button.addEventListener('click', () => {
-          const category = button.dataset.category;
           buttons.forEach((item) => {
-            item.classList.remove('bg-brand-50', 'text-brand-700', 'font-semibold');
-            item.classList.add('text-slate-600', 'font-medium');
+            item.classList.remove('bg-electric-600', 'text-white', 'font-semibold', 'shadow-nav');
+            item.classList.add('text-slate-200/85', 'font-medium', 'hover:bg-white/10', 'hover:text-white');
+            const ic = item.querySelector('.cat-icon');
+            if (ic) {
+              ic.classList.remove('text-white');
+              ic.classList.add('text-electric-400');
+            }
           });
-          button.classList.add('bg-brand-50', 'text-brand-700', 'font-semibold');
-          button.classList.remove('text-slate-600', 'font-medium');
+          button.classList.add('bg-electric-600', 'text-white', 'font-semibold', 'shadow-nav');
+          button.classList.remove('text-slate-200/85', 'font-medium', 'hover:bg-white/10', 'hover:text-white');
+          const activeIcon = button.querySelector('.cat-icon');
+          if (activeIcon) {
+            activeIcon.classList.add('text-white');
+            activeIcon.classList.remove('text-electric-400');
+          }
           renderContent(category);
         });
       });
 
-      buttons.forEach((button) => {
-        const category = button.dataset.category;
-        const content = driveContent[category];
-        const icon = button.querySelector('.cat-icon');
-        if (!content || !icon) return;
-        const tokens = brandTokens(content.brand);
-        const style = tokens.length === 1 ? BRAND_STYLES[tokens[0]] : null;
-        if (style) {
-          icon.classList.remove('border-slate-200');
-          icon.classList.add(...style.dot.split(' '));
-        } else if (tokens.length > 1) {
-          icon.classList.remove('border-slate-200');
-          icon.classList.add('border-slate-300', 'bg-gradient-to-br', 'from-furius-100', 'to-elite-100', 'text-slate-700');
-        }
-      });
-
-      renderContent('Basica');
+      renderContent('Básica');
     </script>
-    <script type="module" src="training.js"></script>
+    <!-- Se desactiva training.js para quitar la sección "Progreso de lecciones" y el botón "Marcar como visto" y mantener acceso libre. -->
+    <!-- <script type="module" src="training.js"></script> -->
   </body>
 </html>
-
